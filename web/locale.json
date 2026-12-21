@@ -60,7 +60,10 @@
     "credit": "Same-asset credit. BNB triggers voluntary repayment.",
     "native": "Internal lots only. Operator quotes, limited reserves, no DEX swap.",
     "confirmed": "Confirmed. Decrypt to verify amounts.",
-    "disconnect": "Disconnect"
+    "disconnect": "Disconnect",
+    "network": "Select BSC Testnet (97) in the wallet.",
+    "rejected": "Wallet request declined.",
+    "unlock": "Open the wallet and check pending requests."
   },
   "zh-Hans": {
     "lang": "简体中文",
@@ -123,7 +126,10 @@
     "credit": "同资产借贷。BNB 价格触发自主还款。",
     "native": "仅限内部份额。运营方报价，储备有限，无 DEX 兑换。",
     "confirmed": "已确认，请解密核对金额。",
-    "disconnect": "断开连接"
+    "disconnect": "断开连接",
+    "network": "请在钱包选择 BSC 测试网（97）。",
+    "rejected": "钱包请求已拒绝。",
+    "unlock": "请打开钱包查看待处理请求。"
   },
   "zh-Hant": {
     "lang": "繁體中文",
@@ -186,7 +192,10 @@
     "credit": "同資產借貸。BNB 價格觸發自主還款。",
     "native": "限內部份額。營運方報價，儲備有限，無 DEX 兌換。",
     "confirmed": "已確認，請解密核對金額。",
-    "disconnect": "中斷連線"
+    "disconnect": "中斷連線",
+    "network": "請在錢包選擇 BSC 測試網（97）。",
+    "rejected": "錢包請求已拒絕。",
+    "unlock": "請開啟錢包查看待處理請求。"
   },
   "ja": {
     "lang": "日本語",
@@ -249,7 +258,10 @@
     "credit": "同一資産の貸付。BNB価格で任意返済。",
     "native": "内部口数のみ。運営者の価格、準備金に上限あり。DEX取引なし。",
     "confirmed": "確認済み。復号して金額を確認。",
-    "disconnect": "切断"
+    "disconnect": "切断",
+    "network": "ウォレットで BSC テストネット (97) を選択。",
+    "rejected": "ウォレット要求は拒否されました。",
+    "unlock": "ウォレットの保留中の要求を確認してください。"
   },
   "ko": {
     "lang": "한국어",
@@ -312,7 +324,10 @@
     "credit": "동일 자산 대출. BNB 가격으로 자율 상환.",
     "native": "내부 수량 전용. 운영자 호가, 준비금 제한, DEX 거래 없음.",
     "confirmed": "확인됨. 복호화 후 금액을 확인하세요.",
-    "disconnect": "연결 끊기"
+    "disconnect": "연결 끊기",
+    "network": "지갑에서 BSC 테스트넷(97)을 선택하세요.",
+    "rejected": "지갑 요청 거부됨.",
+    "unlock": "지갑에서 대기 중인 요청을 확인하세요."
   },
   "ru": {
     "lang": "Русский",
@@ -375,7 +390,10 @@
     "credit": "Кредит в одном активе. Цена BNB запускает погашение.",
     "native": "Внутренние лоты. Цена оператора, ограниченный резерв, без обмена на DEX.",
     "confirmed": "Подтверждено. Расшифруйте суммы.",
-    "disconnect": "Отключить"
+    "disconnect": "Отключить",
+    "network": "Выберите BSC Testnet (97) в кошельке.",
+    "rejected": "Запрос кошелька отклонён.",
+    "unlock": "Проверьте запросы в кошельке."
   },
   "fr": {
     "lang": "Français",
@@ -438,7 +456,10 @@
     "credit": "Crédit sur le même actif. Le cours du BNB déclenche le remboursement.",
     "native": "Lots internes. Cours de l’opérateur, réserve limitée, aucun échange DEX.",
     "confirmed": "Confirmé. Déchiffrez pour vérifier.",
-    "disconnect": "Déconnecter"
+    "disconnect": "Déconnecter",
+    "network": "Sélectionnez BSC Testnet (97) dans le portefeuille.",
+    "rejected": "Demande refusée.",
+    "unlock": "Vérifiez les demandes du portefeuille."
   },
   "de": {
     "lang": "Deutsch",
@@ -501,7 +522,10 @@
     "credit": "Kredit im selben Vermögenswert. Der BNB-Kurs löst die Tilgung aus.",
     "native": "Interne Lose. Betreiberkurs, begrenzte Reserve, kein DEX-Tausch.",
     "confirmed": "Bestätigt. Beträge durch Entschlüsseln prüfen.",
-    "disconnect": "Trennen"
+    "disconnect": "Trennen",
+    "network": "BSC Testnet (97) im Wallet wählen.",
+    "rejected": "Wallet-Anfrage abgelehnt.",
+    "unlock": "Offene Wallet-Anfragen prüfen."
   },
   "ar": {
     "lang": "العربية",
@@ -564,7 +588,10 @@
     "credit": "قرض بنفس الأصل. سعر BNB يفعّل السداد الاختياري.",
     "native": "وحدات داخلية فقط. سعر المشغّل واحتياطي محدود ولا تبادل عبر DEX.",
     "confirmed": "تم التأكيد. فك التشفير للتحقق من المبالغ.",
-    "disconnect": "قطع الاتصال"
+    "disconnect": "قطع الاتصال",
+    "network": "اختر BSC Testnet (97) في المحفظة.",
+    "rejected": "رُفض طلب المحفظة.",
+    "unlock": "تحقق من الطلبات المعلقة في المحفظة."
   },
   "it": {
     "lang": "Italiano",
@@ -627,7 +654,10 @@
     "credit": "Credito nello stesso asset. Il prezzo BNB attiva il rimborso.",
     "native": "Lotti interni. Prezzo dell’operatore, riserva limitata, nessuno scambio DEX.",
     "confirmed": "Confermato. Decifra gli importi.",
-    "disconnect": "Disconnetti"
+    "disconnect": "Disconnetti",
+    "network": "Seleziona BSC Testnet (97) nel portafoglio.",
+    "rejected": "Richiesta rifiutata.",
+    "unlock": "Controlla le richieste nel portafoglio."
   },
   "es": {
     "lang": "Español",
@@ -690,7 +720,10 @@
     "credit": "Crédito en el mismo activo. El precio de BNB activa el pago.",
     "native": "Lotes internos. Precio del operador, reserva limitada, sin canje DEX.",
     "confirmed": "Confirmado. Descifra los importes.",
-    "disconnect": "Desconectar"
+    "disconnect": "Desconectar",
+    "network": "Selecciona BSC Testnet (97) en tu cartera.",
+    "rejected": "Solicitud rechazada.",
+    "unlock": "Revisa las solicitudes de tu cartera."
   },
   "pt": {
     "lang": "Português",
@@ -753,6 +786,9 @@
     "credit": "Crédito no mesmo ativo. O preço de BNB ativa o pagamento.",
     "native": "Lotes internos. Preço do operador, reserva limitada, sem troca DEX.",
     "confirmed": "Confirmado. Decifre os valores.",
-    "disconnect": "Desligar"
+    "disconnect": "Desligar",
+    "network": "Selecione BSC Testnet (97) na carteira.",
+    "rejected": "Pedido recusado.",
+    "unlock": "Verifique os pedidos na carteira."
   }
 }

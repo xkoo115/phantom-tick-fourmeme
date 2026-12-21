@@ -270,6 +270,7 @@ async function act(action) {
         if (!window.ethereum) throw Error("wallet");
         const { connect } = await import("./network.js");
         net = await connect(notify);
+        $("#notice").hidden = true;
         await sync();
       }
       return setup();
@@ -382,7 +383,18 @@ async function act(action) {
     notify("confirmed");
     await sync();
   } catch (e) {
-    notify(e.message === "wallet" ? "wallet" : "error", true);
+    const code = Number(e.code ?? e.cause?.code);
+    const message =
+      code === 4001
+        ? "rejected"
+        : code === -32002
+          ? "unlock"
+          : ["wallet", "network"].includes(e.message)
+            ? e.message
+            : "error";
+    notify(message, true);
+    if (message === "error" && Number.isSafeInteger(code))
+      $("#notice").textContent += " (" + code + ")";
   } finally {
     busy = false;
     document.body.classList.remove("busy");

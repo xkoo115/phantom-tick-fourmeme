@@ -23,12 +23,35 @@ export const units = (x) => parseUnits(String(x), 6);
 export async function connect(notice) {
   const provider = window.ethereum;
   if (!provider) throw Error("wallet");
-  await provider.request({
-    method: "wallet_switchEthereumChain",
-    params: [{ chainId: "0x61" }],
-  });
+  notice("unlock");
   const [account] = await provider.request({ method: "eth_requestAccounts" });
   if (!isAddress(account)) throw Error("wallet");
+  const chainId = async () =>
+    Number(await provider.request({ method: "eth_chainId" }));
+  if ((await chainId()) !== chain.id) {
+    try {
+      await provider.request({
+        method: "wallet_switchEthereumChain",
+        params: [{ chainId: "0x61" }],
+      });
+    } catch (error) {
+      if (error.code === 4001 || error.code === -32002) throw error;
+      if (Number(error.code) !== 4902) throw Error("network");
+      await provider.request({
+        method: "wallet_addEthereumChain",
+        params: [
+          {
+            chainId: "0x61",
+            chainName: "BNB Smart Chain Testnet",
+            nativeCurrency: { name: "Test BNB", symbol: "tBNB", decimals: 18 },
+            rpcUrls: ["https://bsc-testnet.bnbchain.org"],
+            blockExplorerUrls: ["https://testnet.bscscan.com"],
+          },
+        ],
+      });
+    }
+    if ((await chainId()) !== chain.id) throw Error("network");
+  }
   const rpc =
     import.meta.env.VITE_RPC_URL || "https://bsc-testnet-rpc.publicnode.com";
   const client = createPublicClient({
@@ -47,7 +70,7 @@ export async function connect(notice) {
       (await wallet.getChainId()) !== 97 ||
       (await client.getChainId()) !== 97
     )
-      throw Error("BSC testnet only");
+      throw Error("network");
   }
   await guard();
   let sdk;
