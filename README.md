@@ -1,10 +1,16 @@
 # PhantomTick
 
-[Web app](https://xkoo115.github.io/phantom-tick-fourmeme/) · BNB Privacy Hackathon · Four.meme · xkoo115
+[Web app](https://phantom-tick-fourmeme.vercel.app/) · BNB Privacy Hackathon · Four.meme · xkoo115
+
+> **Security notice** — MetaMask displayed a potential phishing or wallet-draining warning on this site. Do not connect or sign while the warning is active. The [review request for the original GitHub Pages origin](https://github.com/MetaMask/eth-phishing-detect/issues/325066) is open. No public contract deployment has been verified.
 
 PhantomTick tests confidential exits during token launches. An operator quotes a market, a participant buys internal lots with cUSDCMock, and a keeper can process limited buybacks without receiving an individual fill flag.
 
-## What to try
+## Explore without a wallet
+
+Choose a stop or take-profit order and enter the whole lots and trigger price. **Preview order** shows the gross value at that price. A fill depends on inventory, migration status, depth and reserve liquidity. The market panel stays empty until a market is configured. The original violet phantom illustration was generated for this application. No transaction is created by the preview. Inputs stay in the current page and are not persisted.
+
+## On-chain workflow after safety review
 
 Follow the wallet steps below. The adapter deployer can publish a reference contract address, a price in cUSDCMock per lot, depth in whole lots and a migration flag. No market exists at deployment. Publish a window with depth of at least 100 to enable a nonzero slice. Quotes expire in one hour. Reference addresses are identifiers only. Verify their provenance separately.
 
@@ -31,7 +37,7 @@ npm run preview
 
 The default language is English. Change the language selector to use simplified or traditional Chinese, Japanese, Korean, Russian, French, German, Arabic, Italian, Spanish or Portuguese. Arabic switches the reading direction. Local storage remembers the locale and deployment addresses. The build contains no sample balances, trades, charts, prefilled financial inputs or fallback quote. Test cases live under test/.
 
-## BSC testnet setup
+## BSC testnet setup after safety review
 
 1. Use a dedicated test wallet on chain 97 with [test BNB](https://www.bnbchain.org/en/testnet-faucet). Check every transaction in the wallet. No mainnet deployment is supported.
 2. Select **Connect wallet**. With no configured engine, the wallet panel offers to deploy the feed and then the engine. Both transactions are public. The browser stores the resulting addresses for the deploying account. For a shared instance, set VITE_ENGINE_ADDRESS to the engine address and rebuild. Public receipts link to BscScan. No shared deployment is claimed until it has been verified.
@@ -47,4 +53,4 @@ The original application code is MIT licensed. Dependencies retain their license
 
 See [test evidence](VERIFICATION.md) and [privacy assumptions](THREAT-MODEL.md). These prototypes have no security audit. Use test assets only.
 
-[Technical preview with local transaction evidence](https://xkoo115.github.io/phantom-tick-fourmeme/technical.mp4) · English captions. No public deployment or real-money trading is implied.
+[Technical preview with local transaction evidence](https://phantom-tick-fourmeme.vercel.app/technical.mp4) · English captions. No public deployment or real-money trading is implied.
