@@ -10,7 +10,7 @@ forge test --fork-url https://bsc-testnet-rpc.publicnode.com --fork-block-number
 npm run build
 ```
 
-The fork uses official USDCMock and cUSDCMock bytecode and the Foundry cleartext stack. Only the pre-existing encrypted aggregate supply is assigned a synthetic baseline so local arithmetic can run. No account balance is injected. Mint, approval, wrapping, operator consent and settlement run on the fork. This produces no public transaction. Wallet signing, public relayer, live FHE finality, verification on BscScan and shared deployment are separate checks.
+The fork uses official USDCMock and cUSDCMock bytecode and the Foundry cleartext stack. Only the pre-existing encrypted aggregate supply is assigned a synthetic baseline so local arithmetic can run. No account balance is injected. Mint, approval, wrapping, operator consent and settlement run on the fork. This produces no public transaction. The separate [live test](DEPLOYMENT.md) used a local test-only signer, the Zama public relayer, and real BSC transactions. Sourcify returned a match for both contracts. Browser signing and BscScan source verification have not been demonstrated.
 
 For the SDK test start a fresh isolated Anvil on localhost port 8545. Run the following only on that disposable local node. The first command mirrors the test FHEVM into Anvil. The JS test uses its corresponding gateway domain.
 

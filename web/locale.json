@@ -91,7 +91,8 @@
     "walletInfo": "MetaMask warned about possible phishing or wallet draining. Cancel any such prompt. No wallet is needed for local estimates.",
     "netReturn": "Collateral after repayment",
     "local": "No wallet required",
-    "emptyPrivate": "Private records need an authorized wallet."
+    "emptyPrivate": "Private records need an authorized wallet.",
+    "publicTests": "Public test run. Gas is read from BSC. No wallet required."
   },
   "zh-Hans": {
     "lang": "简体中文",
@@ -185,7 +186,8 @@
     "walletInfo": "MetaMask 提示本站可能存在钓鱼或清空钱包的风险。遇到此提示请取消。试算无需连接钱包。",
     "netReturn": "抵扣后退回",
     "local": "无需连接钱包",
-    "emptyPrivate": "查看私密记录需要已授权的钱包。"
+    "emptyPrivate": "查看私密记录需要已授权的钱包。",
+    "publicTests": "公开测试记录，Gas 从 BSC 实时读取，无需连接钱包。"
   },
   "zh-Hant": {
     "lang": "繁體中文",
@@ -279,7 +281,8 @@
     "walletInfo": "MetaMask 提示此網站可能有釣魚或清空錢包的風險。若出現警告請取消。試算無需連接錢包。",
     "netReturn": "償還後退回",
     "local": "無需連接錢包",
-    "emptyPrivate": "查看私密紀錄需要已授權的錢包。"
+    "emptyPrivate": "查看私密紀錄需要已授權的錢包。",
+    "publicTests": "公開測試紀錄，Gas 從 BSC 讀取，無需連接錢包。"
   },
   "ja": {
     "lang": "日本語",
@@ -373,7 +376,8 @@
     "walletInfo": "MetaMask でフィッシングや資産流出の警告が表示されました。警告時はキャンセルしてください。試算に接続は不要です。",
     "netReturn": "返済後の担保",
     "local": "ウォレット不要",
-    "emptyPrivate": "非公開の記録には許可されたウォレットが必要です。"
+    "emptyPrivate": "非公開の記録には許可されたウォレットが必要です。",
+    "publicTests": "公開テスト記録。ガスは BSC から取得。接続不要です。"
   },
   "ko": {
     "lang": "한국어",
@@ -467,7 +471,8 @@
     "walletInfo": "MetaMask가 피싱 또는 자산 탈취 위험을 경고했습니다. 경고가 표시되면 취소하세요. 계산에는 지갑이 필요하지 않습니다.",
     "netReturn": "상환 후 담보",
     "local": "지갑 불필요",
-    "emptyPrivate": "비공개 기록은 승인된 지갑에서만 볼 수 있습니다."
+    "emptyPrivate": "비공개 기록은 승인된 지갑에서만 볼 수 있습니다.",
+    "publicTests": "공개 테스트 기록입니다. 지갑 없이 BSC에서 가스를 조회합니다."
   },
   "ru": {
     "lang": "Русский",
@@ -561,7 +566,8 @@
     "walletInfo": "MetaMask предупредил о возможном фишинге или краже средств. Отмените такой запрос. Для расчёта кошелёк не нужен.",
     "netReturn": "Залог после погашения",
     "local": "Без кошелька",
-    "emptyPrivate": "Записи доступны только авторизованному кошельку."
+    "emptyPrivate": "Записи доступны только авторизованному кошельку.",
+    "publicTests": "Публичный тест. Расход газа получен из BSC. Кошелёк не нужен."
   },
   "fr": {
     "lang": "Français",
@@ -655,7 +661,8 @@
     "walletInfo": "MetaMask signale un risque de hameçonnage ou de vol. Annulez ces demandes. Aucun portefeuille requis pour les estimations.",
     "netReturn": "Solde après remboursement",
     "local": "Sans portefeuille",
-    "emptyPrivate": "Seul un portefeuille autorisé peut consulter ces données."
+    "emptyPrivate": "Seul un portefeuille autorisé peut consulter ces données.",
+    "publicTests": "Test public. Le gas est lu sur BSC. Aucun portefeuille requis."
   },
   "de": {
     "lang": "Deutsch",
@@ -749,7 +756,8 @@
     "walletInfo": "MetaMask meldet Phishing- oder Diebstahlrisiko. Solche Anfragen abbrechen. Berechnungen sind ohne Wallet möglich.",
     "netReturn": "Rest nach Tilgung",
     "local": "Ohne Wallet",
-    "emptyPrivate": "Private Daten sind nur für autorisierte Wallets sichtbar."
+    "emptyPrivate": "Private Daten sind nur für autorisierte Wallets sichtbar.",
+    "publicTests": "Öffentlicher Testlauf. Gasdaten direkt von BSC. Keine Wallet nötig."
   },
   "ar": {
     "lang": "العربية",
@@ -843,7 +851,8 @@
     "walletInfo": "حذّر MetaMask من التصيد أو سرقة الرصيد. ألغِ أي طلب من هذا النوع. لا يلزم ربط المحفظة للحسابات المحلية.",
     "netReturn": "الضمان بعد السداد",
     "local": "لا حاجة للمحفظة",
-    "emptyPrivate": "تتطلب السجلات الخاصة محفظة مصرّحًا لها."
+    "emptyPrivate": "تتطلب السجلات الخاصة محفظة مصرّحًا لها.",
+    "publicTests": "سجل اختبار عام. بيانات الغاز من BSC دون ربط المحفظة."
   },
   "it": {
     "lang": "Italiano",
@@ -937,7 +946,8 @@
     "walletInfo": "MetaMask segnala un possibile rischio di phishing o furto. Annulla tali richieste. Le stime non richiedono il portafoglio.",
     "netReturn": "Garanzia residua",
     "local": "Senza portafoglio",
-    "emptyPrivate": "I dati privati richiedono un portafoglio autorizzato."
+    "emptyPrivate": "I dati privati richiedono un portafoglio autorizzato.",
+    "publicTests": "Test pubblico. Dati gas da BSC senza portafoglio."
   },
   "es": {
     "lang": "Español",
@@ -1031,7 +1041,8 @@
     "walletInfo": "MetaMask advierte de posible suplantación o robo de fondos. Cancela esas solicitudes. Puedes calcular sin conectar la cartera.",
     "netReturn": "Garantía restante",
     "local": "Sin cartera",
-    "emptyPrivate": "Los registros privados requieren una cartera autorizada."
+    "emptyPrivate": "Los registros privados requieren una cartera autorizada.",
+    "publicTests": "Prueba pública. Gas obtenido de BSC sin conectar una cartera."
   },
   "pt": {
     "lang": "Português",
@@ -1125,6 +1136,7 @@
     "walletInfo": "O MetaMask alerta para phishing ou roubo de fundos. Cancele esses pedidos. Não precisa da carteira para fazer estimativas.",
     "netReturn": "Garantia restante",
     "local": "Sem carteira",
-    "emptyPrivate": "Os registos privados exigem uma carteira autorizada."
+    "emptyPrivate": "Os registos privados exigem uma carteira autorizada.",
+    "publicTests": "Teste público. Dados de gas da BSC sem ligar a carteira."
   }
 }

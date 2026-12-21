@@ -1823,3 +1823,96 @@ h2 {
     margin-top: 14px;
   }
 }
+
+.proof {
+  margin-top: 20px;
+}
+.proofNote {
+  margin-block: 14px;
+  font-size: 13px;
+}
+.explorers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 14px 0 24px;
+}
+.explorers > div {
+  background: var(--input);
+  border: 1px solid var(--line);
+  padding: 16px 18px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  border-radius: var(--r);
+}
+.explorers strong {
+  margin-inline-end: auto;
+  overflow-wrap: anywhere;
+}
+.list-head,
+.proof-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(100px, 0.34fr) minmax(
+      165px,
+      0.48fr
+    );
+  gap: 12px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.list-head {
+  font-weight: 550;
+  color: var(--dim);
+  font-size: 13px;
+}
+.proof-row a,
+.proof-row span,
+.explorers a {
+  font: 13px var(--mono);
+}
+.proof-row a,
+.list-head span:last-child {
+  justify-self: end;
+}
+.proof-row code {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 13px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.proof-row[data-confirmed] code:before {
+  content: "✓";
+  color: var(--accent);
+}
+.proof-row a:focus-visible,
+.explorers a:focus-visible {
+  outline-color: var(--ink);
+}
+@media (max-width: 780px) {
+  .explorers {
+    grid-template-columns: 1fr;
+  }
+  .proof-row,
+  .list-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+  }
+  .proof-row a {
+    grid-column: 1/-1;
+    justify-self: start;
+  }
+  .list-head span:last-child {
+    display: none;
+  }
+  .proof-row code,
+  .proof-row span,
+  .proof-row a {
+    font-size: 12px;
+  }
+}

@@ -11,6 +11,7 @@ import {
   parseUnits,
 } from "viem";
 import { bscTestnet as chain } from "viem/chains";
+import deployment from "./deployment.json";
 import { engine, feed } from "./contracts.json";
 const cash = "0xbD875FBC6048461f703691793049Da082CeF9e78",
   usdc = "0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC";
@@ -138,7 +139,7 @@ export async function connect(notice) {
   }
   const key = document.title + "-97-" + account;
   const log = [];
-  let addr = import.meta.env.VITE_ENGINE_ADDRESS || localStorage.getItem(key),
+  let addr = import.meta.env.VITE_ENGINE_ADDRESS || deployment.engine,
     oracle;
   async function receipt(hash, name, pending) {
     notice("pending");
