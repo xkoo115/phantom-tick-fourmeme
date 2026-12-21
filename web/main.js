@@ -185,12 +185,15 @@ async function sync() {
   loading = false;
   render();
 }
-function setup() {
+function setup(deniedMethod) {
   if (!net) return;
   const step = (a, k) => btn("setup:" + a, t(k), "wide");
   show(
     t("setup"),
-    `<p>${addr(net.account)}</p><p>${t("warning")}</p><a href="https://www.bnbchain.org/en/testnet-faucet" target="_blank" rel="noreferrer">tBNB ↗</a>
+    `<p>${addr(net.account)}</p><p>${t("warning")}</p>
+    ${deniedMethod ? `<div role="alert"><strong>4100 · ${deniedMethod}</strong><p>${t("unauthorized")}</p></div>` : ""}
+    <p>${t("checkAccount")}</p>${btn("reviewAccount", t("reviewAccount"), "wide")}
+    <a href="https://www.bnbchain.org/en/testnet-faucet" target="_blank" rel="noreferrer">tBNB ↗</a>
  ${
    !net.addr
      ? btn("deploy", t("deploy"), "primary wide")
@@ -277,6 +280,13 @@ async function act(action) {
     }
     if (a === "refresh") return await sync();
     if (!net) return;
+    if (a === "reviewAccount") {
+      notify("unlock");
+      await net.reviewAccount();
+      setup();
+      notify("accessReady");
+      return;
+    }
     if (a === "deploy") {
       if (!confirm(t("deploy"))) return;
       await net.deploy();
@@ -384,6 +394,22 @@ async function act(action) {
     await sync();
   } catch (e) {
     const code = Number(e.code ?? e.cause?.code);
+    if (code === 4100) {
+      const method = [
+        "eth_accounts",
+        "eth_requestAccounts",
+        "eth_chainId",
+        "eth_sendTransaction",
+        "wallet_requestPermissions",
+      ].includes(e.method)
+        ? e.method
+        : "Wallet";
+      if (net) {
+        $("#notice").hidden = true;
+        setup(method);
+      } else notify("unauthorized", true);
+      return;
+    }
     const message =
       code === 4001
         ? "rejected"

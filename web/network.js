@@ -1,5 +1,7 @@
 import {
   createWalletClient,
+  encodeDeployData,
+  encodeFunctionData,
   createPublicClient,
   custom,
   http,
@@ -24,10 +26,20 @@ export async function connect(notice) {
   const provider = window.ethereum;
   if (!provider) throw Error("wallet");
   notice("unlock");
-  const [account] = await provider.request({ method: "eth_requestAccounts" });
+  // Keep provider errors tied to the actual RPC method, never to the request payload.
+  async function request(method, params) {
+    try {
+      return await provider.request(params ? { method, params } : { method });
+    } catch (cause) {
+      throw Object.assign(new Error("walletRequest"), {
+        code: cause?.code,
+        method,
+      });
+    }
+  }
+  const [account] = await request("eth_requestAccounts");
   if (!isAddress(account)) throw Error("wallet");
-  const chainId = async () =>
-    Number(await provider.request({ method: "eth_chainId" }));
+  const chainId = async () => Number(await request("eth_chainId"));
   if ((await chainId()) !== chain.id) {
     try {
       await provider.request({
@@ -65,14 +77,33 @@ export async function connect(notice) {
   });
   provider.on?.("accountsChanged", () => location.reload());
   provider.on?.("chainChanged", () => location.reload());
+  async function reviewAccount() {
+    await request("wallet_requestPermissions", [{ eth_accounts: {} }]);
+    await guard();
+  }
   async function guard() {
+    const [current] = await request("eth_accounts");
+    if (!current || current.toLowerCase() !== account.toLowerCase()) {
+      throw Object.assign(new Error("walletRequest"), {
+        code: 4100,
+        method: "eth_accounts",
+      });
+    }
     if (
-      (await wallet.getChainId()) !== 97 ||
-      (await client.getChainId()) !== 97
+      (await chainId()) !== chain.id ||
+      (await client.getChainId()) !== chain.id
     )
       throw Error("network");
   }
-  await guard();
+  if ((await client.getChainId()) !== chain.id) throw Error("network");
+  // A permission check never submits a transaction. Never retry a refused signature.
+  async function submit(data, to) {
+    await guard();
+    const tx = { from: account, chainId: "0x61", value: "0x0", data };
+    if (to) tx.to = to;
+    notice("unlock");
+    return request("eth_sendTransaction", [tx]);
+  }
   let sdk;
   async function fhe() {
     if (sdk) return sdk;
@@ -109,14 +140,16 @@ export async function connect(notice) {
   const log = [];
   let addr = import.meta.env.VITE_ENGINE_ADDRESS || localStorage.getItem(key),
     oracle;
-  async function receipt(hash, name) {
+  async function receipt(hash, name, pending) {
     notice("pending");
     const r = await client.waitForTransactionReceipt({
       hash,
       confirmations: 2,
     });
-    if (r.status !== "success")
+    if (r.status !== "success") {
+      if (pending) localStorage.removeItem(pending);
       throw Error("Transaction reverted. Check BscScan.");
+    }
     const events = parseEventLogs({ abi: engine.abi, logs: r.logs });
     log.unshift({
       name,
@@ -131,14 +164,15 @@ export async function connect(notice) {
   async function send(address, abi, functionName, args) {
     await guard();
     notice("pending");
-    const { request } = await client.simulateContract({
+    await client.simulateContract({
       account,
       address,
       abi,
       functionName,
       args,
     });
-    return receipt(await wallet.writeContract(request), functionName);
+    const data = encodeFunctionData({ abi, functionName, args });
+    return receipt(await submit(data, address), functionName);
   }
   const write = (fn, ...args) => send(addr, engine.abi, fn, args);
   const read = (fn, ...args) =>
@@ -157,23 +191,34 @@ export async function connect(notice) {
     oracle = await read("adapter");
   }
   if (addr) await verify();
+  async function create(part, label, params) {
+    // Persist the hash before waiting. A slow receipt or page reload must not cause a duplicate creation.
+    const pending = key + "-pending-" + part;
+    let hash = localStorage.getItem(pending);
+    const data = encodeDeployData(params);
+    if (!hash) {
+      hash = await submit(data);
+      localStorage.setItem(pending, hash);
+    }
+    const r = await receipt(hash, label, pending);
+    const tx = await client.getTransaction({ hash });
+    if (
+      tx.from.toLowerCase() !== account.toLowerCase() ||
+      tx.to != null ||
+      tx.input.toLowerCase() !== data.toLowerCase() ||
+      !isAddress(r.contractAddress)
+    )
+      throw Error("Unexpected deployment");
+    localStorage.setItem(key + part, r.contractAddress);
+    localStorage.removeItem(pending);
+    return r.contractAddress;
+  }
   async function deploy() {
     if (addr) throw Error("Already connected");
-    await guard();
-    let f = localStorage.getItem(key + "feed");
-    if (!f) {
-      f = (await receipt(await wallet.deployContract(feed), "Deploy feed"))
-        .contractAddress;
-      localStorage.setItem(key + "feed", f);
-    }
-    await guard();
-    addr = (
-      await receipt(
-        await wallet.deployContract({ ...engine, args: [cash, f] }),
-        "Deploy engine",
-      )
-    ).contractAddress;
-    localStorage.setItem(key, addr);
+    const f =
+      localStorage.getItem(key + "feed") ||
+      (await create("feed", "Deploy feed", feed));
+    addr = await create("", "Deploy engine", { ...engine, args: [cash, f] });
     await verify();
   }
   async function encrypt(values) {
@@ -226,6 +271,7 @@ export async function connect(notice) {
       return oracle;
     },
     deploy,
+    reviewAccount,
     log,
     write,
     read,

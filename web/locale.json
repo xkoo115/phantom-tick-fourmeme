@@ -63,7 +63,11 @@
     "disconnect": "Disconnect",
     "network": "Select BSC Testnet (97) in the wallet.",
     "rejected": "Wallet request declined.",
-    "unlock": "Open the wallet and check pending requests."
+    "unlock": "Open the wallet and check pending requests.",
+    "reviewAccount": "Review wallet access",
+    "unauthorized": "The wallet denied this method. Check site access for this account on BSC Testnet (97), then try again.",
+    "checkAccount": "Only select your test account. No transfer or spending approval.",
+    "accessReady": "Account confirmed. Submit the transaction separately."
   },
   "zh-Hans": {
     "lang": "简体中文",
@@ -129,7 +133,11 @@
     "disconnect": "断开连接",
     "network": "请在钱包选择 BSC 测试网（97）。",
     "rejected": "钱包请求已拒绝。",
-    "unlock": "请打开钱包查看待处理请求。"
+    "unlock": "请打开钱包查看待处理请求。",
+    "reviewAccount": "重新授权测试账户",
+    "unauthorized": "钱包拒绝了此请求。请重新确认本站可使用 BSC 测试网（97）的当前账户，再重试。",
+    "checkAccount": "仅选择专用测试账户。这一步不转账，也不授权代币。",
+    "accessReady": "账号已确认，请单独发起交易。"
   },
   "zh-Hant": {
     "lang": "繁體中文",
@@ -195,7 +203,11 @@
     "disconnect": "中斷連線",
     "network": "請在錢包選擇 BSC 測試網（97）。",
     "rejected": "錢包請求已拒絕。",
-    "unlock": "請開啟錢包查看待處理請求。"
+    "unlock": "請開啟錢包查看待處理請求。",
+    "reviewAccount": "重新授權測試帳戶",
+    "unauthorized": "錢包拒絕了請求。請重新確認本站可使用 BSC 測試網（97）的目前帳戶，再重試。",
+    "checkAccount": "只選專用測試帳戶。這一步不轉帳，也不授權代幣。",
+    "accessReady": "帳戶已確認，請另行發起交易。"
   },
   "ja": {
     "lang": "日本語",
@@ -261,7 +273,11 @@
     "disconnect": "切断",
     "network": "ウォレットで BSC テストネット (97) を選択。",
     "rejected": "ウォレット要求は拒否されました。",
-    "unlock": "ウォレットの保留中の要求を確認してください。"
+    "unlock": "ウォレットの保留中の要求を確認してください。",
+    "reviewAccount": "ウォレット権限の確認",
+    "unauthorized": "ウォレットが拒否しました。BSC テストネット (97) のアカウント権限を確認してください。",
+    "checkAccount": "テスト用アカウントのみ選択。送金や支出承認はありません。",
+    "accessReady": "アカウントを確認しました。取引は別途送信してください。"
   },
   "ko": {
     "lang": "한국어",
@@ -327,7 +343,11 @@
     "disconnect": "연결 끊기",
     "network": "지갑에서 BSC 테스트넷(97)을 선택하세요.",
     "rejected": "지갑 요청 거부됨.",
-    "unlock": "지갑에서 대기 중인 요청을 확인하세요."
+    "unlock": "지갑에서 대기 중인 요청을 확인하세요.",
+    "reviewAccount": "지갑 권한 확인",
+    "unauthorized": "지갑에서 거부했습니다. BSC 테스트넷(97)의 계정 권한을 확인하세요.",
+    "checkAccount": "테스트 계정만 선택하세요. 송금 또는 지출 승인이 아닙니다.",
+    "accessReady": "계정 확인 완료. 거래는 별도로 제출하세요."
   },
   "ru": {
     "lang": "Русский",
@@ -393,7 +413,11 @@
     "disconnect": "Отключить",
     "network": "Выберите BSC Testnet (97) в кошельке.",
     "rejected": "Запрос кошелька отклонён.",
-    "unlock": "Проверьте запросы в кошельке."
+    "unlock": "Проверьте запросы в кошельке.",
+    "reviewAccount": "Проверить доступ",
+    "unauthorized": "Проверьте разрешение для этого счёта в BSC Testnet (97).",
+    "checkAccount": "Выберите только тестовый счёт. Без переводов и разрешений на расходы.",
+    "accessReady": "Счёт подтверждён. Отправьте транзакцию отдельно."
   },
   "fr": {
     "lang": "Français",
@@ -459,7 +483,11 @@
     "disconnect": "Déconnecter",
     "network": "Sélectionnez BSC Testnet (97) dans le portefeuille.",
     "rejected": "Demande refusée.",
-    "unlock": "Vérifiez les demandes du portefeuille."
+    "unlock": "Vérifiez les demandes du portefeuille.",
+    "reviewAccount": "Vérifier les autorisations",
+    "unauthorized": "Vérifiez les autorisations du compte sur BSC Testnet (97).",
+    "checkAccount": "Compte de test uniquement. Aucun transfert ni autorisation de dépense.",
+    "accessReady": "Compte confirmé. Envoyez la transaction séparément."
   },
   "de": {
     "lang": "Deutsch",
@@ -525,7 +553,11 @@
     "disconnect": "Trennen",
     "network": "BSC Testnet (97) im Wallet wählen.",
     "rejected": "Wallet-Anfrage abgelehnt.",
-    "unlock": "Offene Wallet-Anfragen prüfen."
+    "unlock": "Offene Wallet-Anfragen prüfen.",
+    "reviewAccount": "Wallet-Zugriff prüfen",
+    "unauthorized": "Kontozugriff für diese Website im BSC Testnet (97) prüfen.",
+    "checkAccount": "Nur das Testkonto wählen. Keine Zahlung oder Ausgabenfreigabe.",
+    "accessReady": "Konto bestätigt. Transaktion separat senden."
   },
   "ar": {
     "lang": "العربية",
@@ -591,7 +623,11 @@
     "disconnect": "قطع الاتصال",
     "network": "اختر BSC Testnet (97) في المحفظة.",
     "rejected": "رُفض طلب المحفظة.",
-    "unlock": "تحقق من الطلبات المعلقة في المحفظة."
+    "unlock": "تحقق من الطلبات المعلقة في المحفظة.",
+    "reviewAccount": "مراجعة إذن المحفظة",
+    "unauthorized": "تحقق من إذن الحساب للموقع على شبكة BSC التجريبية (97).",
+    "checkAccount": "اختر حساب الاختبار فقط. لا تحويل ولا إذن بالإنفاق.",
+    "accessReady": "تم تأكيد الحساب. أرسل المعاملة بشكل منفصل."
   },
   "it": {
     "lang": "Italiano",
@@ -657,7 +693,11 @@
     "disconnect": "Disconnetti",
     "network": "Seleziona BSC Testnet (97) nel portafoglio.",
     "rejected": "Richiesta rifiutata.",
-    "unlock": "Controlla le richieste nel portafoglio."
+    "unlock": "Controlla le richieste nel portafoglio.",
+    "reviewAccount": "Verifica accesso",
+    "unauthorized": "Controlla i permessi del sito per questo conto su BSC Testnet (97).",
+    "checkAccount": "Solo conto di prova. Nessun trasferimento o permesso di spesa.",
+    "accessReady": "Conto confermato. Invia separatamente la transazione."
   },
   "es": {
     "lang": "Español",
@@ -723,7 +763,11 @@
     "disconnect": "Desconectar",
     "network": "Selecciona BSC Testnet (97) en tu cartera.",
     "rejected": "Solicitud rechazada.",
-    "unlock": "Revisa las solicitudes de tu cartera."
+    "unlock": "Revisa las solicitudes de tu cartera.",
+    "reviewAccount": "Revisar permisos",
+    "unauthorized": "Verifica los permisos del sitio para la cuenta en BSC Testnet (97).",
+    "checkAccount": "Solo la cuenta de prueba. Sin transferencias ni permisos de gasto.",
+    "accessReady": "Cuenta confirmada. Envía la transacción por separado."
   },
   "pt": {
     "lang": "Português",
@@ -789,6 +833,10 @@
     "disconnect": "Desligar",
     "network": "Selecione BSC Testnet (97) na carteira.",
     "rejected": "Pedido recusado.",
-    "unlock": "Verifique os pedidos na carteira."
+    "unlock": "Verifique os pedidos na carteira.",
+    "reviewAccount": "Rever permissões",
+    "unauthorized": "Confirme o acesso do site a esta conta na BSC Testnet (97).",
+    "checkAccount": "Apenas a conta de teste. Sem transferências ou permissões de despesa.",
+    "accessReady": "Conta confirmada. Envie a transação em separado."
   }
 }
