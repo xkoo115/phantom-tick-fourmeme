@@ -46,3 +46,5 @@ Wallet mode uses the SDK BSC testnet preset. Optional VITE_RPC_URL and VITE_RELA
 The original application code is MIT licensed. Dependencies retain their licenses. Tooling follows the [Zama Foundry template](https://github.com/zama-ai/fhevm-foundry-template). The project uses [Zama Solidity and SDK](https://docs.zama.org/protocol), viem, Lucide, Vite and Fontsource. The two entries by xkoo115 share the ConfidentialThresholdEngine, test token double, wallet infrastructure, localization and parts of the interface. Their business contracts, markets, workflows and tests differ. AI assistance was used for implementation and documentation.
 
 See [test evidence](VERIFICATION.md) and [privacy assumptions](THREAT-MODEL.md). These prototypes have no security audit. Use test assets only.
+
+[Technical preview with local transaction evidence](https://xkoo115.github.io/phantom-tick-fourmeme/technical.mp4) · English captions. No public deployment or real-money trading is implied.

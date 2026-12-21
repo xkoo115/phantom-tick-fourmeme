@@ -33,3 +33,36 @@ The meter resets immediately before each measured call. HCU includes a confident
 | First check above stop | 760,578 | 2,082,128 | 1,489,000 |
 | First check at stop | 760,578 | 2,082,128 | 1,489,000 |
 | Batch of three | 2,182,844 | 6,252,384 | 2,685,000 |
+
+## Multi-transaction SDK integration
+
+Start a fresh, disposable Anvil on loopback only. Use chain 31337 with the default local development accounts. In a second terminal run the commands below after installing dependencies. Stop and discard this Anvil instance afterwards.
+
+```sh
+forge build
+forge test --fork-url http://127.0.0.1:8545 --match-contract SDKTest
+node test/integration.mjs
+```
+
+The JS driver uses the Zama cleartext SDK and independent local transactions. It verifies that the node is Anvil on the local chain, then installs only two gas-metering callbacks at the Foundry VM address. These callbacks are required by the local arithmetic library and do nothing on Anvil. They do not supply prices, balances or comparison results. The cash contract is a test double. The driver reads cleartext results only from the disposable executor. The proof domain matches the local Foundry bootstrap configuration. These gas readings include fixture overhead, have no HCU interpretation, and can vary.
+
+```text
+PASS Cash · local block 2 · gas 784357
+PASS FourMemeMarketAdapter · local block 3 · gas 485824
+PASS PhantomTickEngine · local block 4 · gas 1928568
+PASS mint · local block 5 · gas 287919
+PASS approve · local block 6 · gas 43941
+PASS setWindow · local block 7 · gas 116844
+PASS buy · local block 8 · gas 2225903
+PASS createHiddenOrder · local block 9 · gas 1272795
+PASS setWindow · local block 10 · gas 38382
+PASS executeBatchCheck · local block 11 · gas 2016222
+PASS lots / paid · local cleartext 240 / 0
+PASS setWindow · local block 12 · gas 38370
+PASS executeBatchCheck · local block 13 · gas 2116025
+PASS lots / paid · local cleartext 140 / 90000000
+PASS executeBatchCheck · local block 14 · gas 1993719
+PASS lots / paid · local cleartext 140 / 90000000
+PASS cancelHiddenOrder · local block 15 · gas 396819
+PASS inventory · local cleartext 900
+```

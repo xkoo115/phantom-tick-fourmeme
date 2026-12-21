@@ -2,7 +2,7 @@
 pragma solidity ^0.8.27;
 import {TestFhevm} from "@fhevm/forge/TestFhevm.sol";
 
-/// Prime a fresh local Anvil mirror before scripts/sdk-check.mjs.
+/// Prime a fresh local Anvil mirror before test/sdk-check.mjs.
 contract SDKTest is TestFhevm {
     function testLocalInputs() public {
         vm.skip(block.chainid != 31337);
